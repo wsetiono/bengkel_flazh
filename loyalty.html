@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Poin Loyalitas - Flazh Bengkel Mobil Terpercaya</title>
+    <meta
+      name="description"
+      content="Program poin loyalitas Flazh Bengkel. Kumpulkan poin dari setiap transaksi dan tukarkan dengan reward menarik."
+    />
+    <link rel="stylesheet" href="styles/globals.css" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  </head>
+  <body>
+    <!-- Promo Banner -->
+    <div class="promo-banner">
+      🎉 PROMO SPESIAL! Diskon 20% untuk servis lengkap - Berlaku sampai akhir
+      bulan!
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+      <nav class="nav container">
+        <a href="index.html" class="logo">Flazh</a>
+        <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+          ☰
+        </button>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html" class="nav-link">Beranda</a></li>
+          <li><a href="services.html" class="nav-link">Layanan</a></li>
+          <li><a href="reservation.html" class="nav-link">Reservasi</a></li>
+          <li>
+            <a href="loyalty.html" class="nav-link active">Poin Loyalitas</a>
+          </li>
+          <li><a href="about.html" class="nav-link">Tentang Kami</a></li>
+          <li><a href="contact.html" class="nav-link">Kontak</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+      <!-- Page Header -->
+      <section class="hero">
+        <div class="container">
+          <h1>Program Poin Loyalitas Flazh</h1>
+          <p>
+            Kumpulkan poin dari setiap transaksi dan nikmati berbagai keuntungan
+            eksklusif sebagai pelanggan setia Flazh Bengkel.
+          </p>
+        </div>
+      </section>
+
+      <!-- Loyalty Dashboard -->
+      <section class="section">
+        <div class="container">
+          <div class="loyalty-dashboard">
+            <!-- Login/Register Section -->
+            <div class="auth-section" id="authSection">
+              <div class="auth-tabs">
+                <button class="auth-tab active" onclick="showAuthTab('login')">
+                  Masuk
+                </button>
+                <button class="auth-tab" onclick="showAuthTab('register')">
+                  Daftar
+                </button>
+              </div>
+
+              <!-- Login Form -->
+              <div class="auth-form" id="loginForm">
+                <h3>Masuk ke Akun Loyalitas</h3>
+                <form onsubmit="handleLogin(event)">
+                  <div class="form-group">
+                    <label for="loginPhone" class="form-label"
+                      >Nomor Telepon</label
+                    >
+                    <input
+                      type="tel"
+                      id="loginPhone"
+                      class="form-input"
+                      placeholder="08xxxxxxxxxx"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="loginPassword" class="form-label"
+                      >Password</label
+                    >
+                    <input
+                      type="password"
+                      id="loginPassword"
+                      class="form-input"
+                      placeholder="Masukkan password"
+                      required
+                    />
+                  </div>
+                  <button type="submit" class="btn btn-primary">Masuk</button>
+                </form>
+              </div>
+
+              <!-- Register Form -->
+              <div class="auth-form" id="registerForm" style="display: none">
+                <h3>Daftar Program Loyalitas</h3>
+                <form onsubmit="handleRegister(event)">
+                  <div class="form-group">
+                    <label for="registerName" class="form-label"
+                      >Nama Lengkap</label
+                    >
+                    <input
+                      type="text"
+                      id="registerName"
+                      class="form-input"
+                      placeholder="Nama lengkap"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="registerPhone" class="form-label"
+                      >Nomor Telepon</label
+                    >
+                    <input
+                      type="tel"
+                      id="registerPhone"
+                      class="form-input"
+                      placeholder="08xxxxxxxxxx"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="registerEmail" class="form-label">Email</label>
+                    <input
+                      type="email"
+                      id="registerEmail"
+                      class="form-input"
+                      placeholder="email@example.com"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="registerPassword" class="form-label"
+                      >Password</label
+                    >
+                    <input
+                      type="password"
+                      id="registerPassword"
+                      class="form-input"
+                      placeholder="Buat password"
+                      required
+                    />
+                  </div>
+                  <button type="submit" class="btn btn-primary">
+                    Daftar Sekarang
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Member Dashboard -->
+            <div
+              class="member-dashboard"
+              id="memberDashboard"
+              style="display: none"
+            >
+              <!-- Points Overview -->
+              <div class="points-overview">
+                <div class="points-card">
+                  <div class="points-icon">💎</div>
+                  <div class="points-info">
+                    <h3>Poin Anda</h3>
+                    <div class="points-balance" id="pointsBalance">0</div>
+                    <p>Setara dengan <span id="pointsValue">Rp 0</span></p>
+                  </div>
+                </div>
+
+                <div class="member-info">
+                  <h4>Selamat datang, <span id="memberName">Member</span>!</h4>
+                  <div class="member-details">
+                    <div class="member-tier" id="memberTier">Silver Member</div>
+                    <div class="member-since">
+                      Member sejak: <span id="memberSince">2024</span>
+                    </div>
+                  </div>
+                  <button class="btn btn-secondary" onclick="logout()">
+                    Keluar
+                  </button>
+                </div>
+              </div>
+
+              <!-- Quick Actions -->
+              <div class="quick-actions">
+                <button class="action-btn" onclick="showSection('earn')">
+                  <span class="action-icon">💰</span>
+                  <span>Cara Dapat Poin</span>
+                </button>
+                <button class="action-btn" onclick="showSection('redeem')">
+                  <span class="action-icon">🎁</span>
+                  <span>Tukar Poin</span>
+                </button>
+                <button class="action-btn" onclick="showSection('history')">
+                  <span class="action-icon">📊</span>
+                  <span>Riwayat Poin</span>
+                </button>
+                <button class="action-btn" onclick="showSection('profile')">
+                  <span class="action-icon">👤</span>
+                  <span>Profil</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How to Earn Points -->
+      <section class="section loyalty-section" id="earnSection">
+        <div class="container">
+          <h2 class="section-title">Cara Mendapatkan Poin</h2>
+          <div class="grid grid-3">
+            <div class="earn-method card">
+              <div class="earn-icon">🔧</div>
+              <h4>Servis Berkala</h4>
+              <p>
+                Dapatkan <strong>1 poin</strong> untuk setiap Rp 10.000 yang
+                dibelanjakan
+              </p>
+              <div class="earn-example">
+                Contoh: Servis Rp 150.000 = 15 poin
+              </div>
+            </div>
+
+            <div class="earn-method card">
+              <div class="earn-icon">🎂</div>
+              <h4>Bonus Ulang Tahun</h4>
+              <p>
+                Dapatkan <strong>50 poin bonus</strong> di bulan ulang tahun
+                Anda
+              </p>
+              <div class="earn-example">Berlaku setiap tahun</div>
+            </div>
+
+            <div class="earn-method card">
+              <div class="earn-icon">👥</div>
+              <h4>Referral Teman</h4>
+              <p>
+                Dapatkan <strong>100 poin</strong> untuk setiap teman yang Anda
+                ajak
+              </p>
+              <div class="earn-example">
+                Teman harus melakukan servis minimal 1x
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Redeem Points -->
+      <section
+        class="section loyalty-section"
+        id="redeemSection"
+        style="display: none"
+      >
+        <div class="container">
+          <h2 class="section-title">Tukar Poin Anda</h2>
+          <div class="grid grid-2">
+            <div class="reward-item card">
+              <div class="reward-image">🎟️</div>
+              <h4>Diskon 10%</h4>
+              <p>Diskon 10% untuk servis apapun</p>
+              <div class="reward-points">50 Poin</div>
+              <button
+                class="btn btn-primary"
+                onclick="redeemReward('discount10', 50)"
+              >
+                Tukar
+              </button>
+            </div>
+
+            <div class="reward-item card">
+              <div class="reward-image">🎫</div>
+              <h4>Diskon 20%</h4>
+              <p>Diskon 20% untuk servis apapun</p>
+              <div class="reward-points">100 Poin</div>
+              <button
+                class="btn btn-primary"
+                onclick="redeemReward('discount20', 100)"
+              >
+                Tukar
+              </button>
+            </div>
+
+            <div class="reward-item card">
+              <div class="reward-image">🆓</div>
+              <h4>Cuci Mobil Gratis</h4>
+              <p>Cuci mobil premium gratis</p>
+              <div class="reward-points">75 Poin</div>
+              <button
+                class="btn btn-primary"
+                onclick="redeemReward('free-wash', 75)"
+              >
+                Tukar
+              </button>
+            </div>
+
+            <div class="reward-item card">
+              <div class="reward-image">🛢️</div>
+              <h4>Ganti Oli Gratis</h4>
+              <p>Ganti oli mesin gratis (oli standar)</p>
+              <div class="reward-points">200 Poin</div>
+              <button
+                class="btn btn-primary"
+                onclick="redeemReward('free-oil', 200)"
+              >
+                Tukar
+              </button>
+            </div>
+
+            <div class="reward-item card">
+              <div class="reward-image">🎁</div>
+              <h4>Merchandise Flazh</h4>
+              <p>T-shirt atau topi Flazh</p>
+              <div class="reward-points">150 Poin</div>
+              <button
+                class="btn btn-primary"
+                onclick="redeemReward('merchandise', 150)"
+              >
+                Tukar
+              </button>
+            </div>
+
+            <div class="reward-item card">
+              <div class="reward-image">⭐</div>
+              <h4>Servis Premium</h4>
+              <p>Upgrade ke servis premium gratis</p>
+              <div class="reward-points">300 Poin</div>
+              <button
+                class="btn btn-primary"
+                onclick="redeemReward('premium-service', 300)"
+              >
+                Tukar
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Points History -->
+      <section
+        class="section loyalty-section"
+        id="historySection"
+        style="display: none"
+      >
+        <div class="container">
+          <h2 class="section-title">Riwayat Poin</h2>
+          <div class="history-container">
+            <div class="history-filters">
+              <button class="filter-btn active" onclick="filterHistory('all')">
+                Semua
+              </button>
+              <button class="filter-btn" onclick="filterHistory('earned')">
+                Poin Masuk
+              </button>
+              <button class="filter-btn" onclick="filterHistory('redeemed')">
+                Poin Keluar
+              </button>
+            </div>
+
+            <div class="history-list" id="historyList">
+              <!-- History items will be populated by JavaScript -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Member Profile -->
+      <section
+        class="section loyalty-section"
+        id="profileSection"
+        style="display: none"
+      >
+        <div class="container">
+          <h2 class="section-title">Profil Member</h2>
+          <div class="profile-container">
+            <div class="profile-info card">
+              <h4>Informasi Pribadi</h4>
+              <form id="profileForm">
+                <div class="form-group">
+                  <label for="profileName" class="form-label"
+                    >Nama Lengkap</label
+                  >
+                  <input type="text" id="profileName" class="form-input" />
+                </div>
+                <div class="form-group">
+                  <label for="profilePhone" class="form-label"
+                    >Nomor Telepon</label
+                  >
+                  <input
+                    type="tel"
+                    id="profilePhone"
+                    class="form-input"
+                    readonly
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="profileEmail" class="form-label">Email</label>
+                  <input type="email" id="profileEmail" class="form-input" />
+                </div>
+                <div class="form-group">
+                  <label for="profileBirthdate" class="form-label"
+                    >Tanggal Lahir</label
+                  >
+                  <input type="date" id="profileBirthdate" class="form-input" />
+                </div>
+                <button type="submit" class="btn btn-primary">
+                  Update Profil
+                </button>
+              </form>
+            </div>
+
+            <div class="member-stats card">
+              <h4>Statistik Member</h4>
+              <div class="stat-item">
+                <span class="stat-label">Total Poin Terkumpul:</span>
+                <span class="stat-value" id="totalEarned">0</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Total Poin Digunakan:</span>
+                <span class="stat-value" id="totalRedeemed">0</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Total Transaksi:</span>
+                <span class="stat-value" id="totalTransactions">0</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Member Tier:</span>
+                <span class="stat-value" id="currentTier">Silver</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Membership Tiers -->
+      <section class="section" style="background-color: var(--muted)">
+        <div class="container">
+          <h2 class="section-title">Tingkatan Member</h2>
+          <div class="grid grid-3">
+            <div class="tier-card card">
+              <div class="tier-badge silver">Silver</div>
+              <h4>Silver Member</h4>
+              <p>Member baru</p>
+              <ul class="tier-benefits">
+                <li>✓ Poin dari setiap transaksi</li>
+                <li>✓ Bonus ulang tahun</li>
+                <li>✓ Akses ke reward dasar</li>
+              </ul>
+              <div class="tier-requirement">Otomatis saat daftar</div>
+            </div>
+
+            <div class="tier-card card">
+              <div class="tier-badge gold">Gold</div>
+              <h4>Gold Member</h4>
+              <p>Member setia</p>
+              <ul class="tier-benefits">
+                <li>✓ Semua benefit Silver</li>
+                <li>✓ Bonus poin 25%</li>
+                <li>✓ Prioritas booking</li>
+                <li>✓ Diskon eksklusif</li>
+              </ul>
+              <div class="tier-requirement">
+                Min. 10 transaksi atau 1000 poin
+              </div>
+            </div>
+
+            <div class="tier-card card">
+              <div class="tier-badge platinum">Platinum</div>
+              <h4>Platinum Member</h4>
+              <p>Member VIP</p>
+              <ul class="tier-benefits">
+                <li>✓ Semua benefit Gold</li>
+                <li>✓ Bonus poin 50%</li>
+                <li>✓ Konsultasi gratis</li>
+                <li>✓ Layanan antar-jemput</li>
+              </ul>
+              <div class="tier-requirement">
+                Min. 25 transaksi atau 2500 poin
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section">
+        <div class="container">
+          <h2 class="section-title">Pertanyaan Umum</h2>
+          <div class="faq-container">
+            <div class="faq-item">
+              <div class="faq-question" onclick="toggleFaq(this)">
+                <span>Bagaimana cara mendapatkan poin?</span>
+                <span class="faq-toggle">+</span>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  Anda mendapatkan 1 poin untuk setiap Rp 10.000 yang
+                  dibelanjakan untuk layanan bengkel. Poin juga bisa didapat
+                  dari bonus ulang tahun dan referral teman.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question" onclick="toggleFaq(this)">
+                <span>Apakah poin bisa kadaluarsa?</span>
+                <span class="faq-toggle">+</span>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  Poin berlaku selama 2 tahun sejak tanggal diperoleh. Pastikan
+                  untuk menggunakan poin Anda sebelum masa berlaku habis.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question" onclick="toggleFaq(this)">
+                <span>Bagaimana cara naik tier membership?</span>
+                <span class="faq-toggle">+</span>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  Tier membership ditentukan berdasarkan jumlah transaksi dan
+                  total poin yang terkumpul. Gold Member minimal 10 transaksi
+                  atau 1000 poin, Platinum Member minimal 25 transaksi atau 2500
+                  poin.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question" onclick="toggleFaq(this)">
+                <span>Bisakah poin ditransfer ke member lain?</span>
+                <span class="faq-toggle">+</span>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  Saat ini poin tidak dapat ditransfer antar member. Poin hanya
+                  dapat digunakan oleh pemilik akun yang bersangkutan.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>Flazh Bengkel</h3>
+            <p>
+              Bengkel mobil terpercaya dengan layanan berkualitas tinggi sejak
+              2015.
+            </p>
+          </div>
+          <div class="footer-section">
+            <h3>Layanan</h3>
+            <a href="services.html">Servis Berkala</a>
+            <a href="services.html">Perbaikan Mesin</a>
+            <a href="services.html">Body Repair</a>
+            <a href="services.html">Tune Up</a>
+          </div>
+          <div class="footer-section">
+            <h3>Kontak</h3>
+            <p>📍 Jl. Raya Bengkel No. 123, Jakarta</p>
+            <p>📞 (021) 1234-5678</p>
+            <p>✉️ info@flazh.co.id</p>
+          </div>
+          <div class="footer-section">
+            <h3>Jam Operasional</h3>
+            <p>Senin - Jumat: 08:00 - 17:00</p>
+            <p>Sabtu: 08:00 - 15:00</p>
+            <p>Minggu: Tutup</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 Flazh Bengkel. Semua hak dilindungi.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a
+      href="https://wa.me/6281234567890?text=Halo%20Flazh,%20saya%20ingin%20bertanya%20tentang%20program%20loyalitas"
+      class="whatsapp-float"
+      target="_blank"
+    >
+      📱
+    </a>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/loyalty.js"></script>
+  </body>
+</html>

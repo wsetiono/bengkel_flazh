@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kontak Kami - Flazh Bengkel Mobil Terpercaya</title>
+    <meta
+      name="description"
+      content="Hubungi Flazh Bengkel untuk konsultasi, reservasi, atau pertanyaan seputar layanan bengkel mobil. Kami siap membantu Anda 24/7."
+    />
+    <link rel="stylesheet" href="styles/globals.css" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  </head>
+  <body>
+    <!-- Promo Banner -->
+    <div class="promo-banner">
+      🎉 PROMO SPESIAL! Diskon 20% untuk servis lengkap - Berlaku sampai akhir
+      bulan!
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+      <nav class="nav container">
+        <a href="index.html" class="logo">Flazh</a>
+        <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+          ☰
+        </button>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html" class="nav-link">Beranda</a></li>
+          <li><a href="services.html" class="nav-link">Layanan</a></li>
+          <li><a href="reservation.html" class="nav-link">Reservasi</a></li>
+          <li><a href="loyalty.html" class="nav-link">Poin Loyalitas</a></li>
+          <li><a href="about.html" class="nav-link">Tentang Kami</a></li>
+          <li><a href="contact.html" class="nav-link active">Kontak</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+      <!-- Page Header -->
+      <section class="hero">
+        <div class="container">
+          <h1>Hubungi Kami</h1>
+          <p>
+            Kami siap membantu Anda dengan pertanyaan, konsultasi, atau
+            reservasi layanan bengkel. Tim customer service kami akan merespons
+            dengan cepat.
+          </p>
+        </div>
+      </section>
+
+      <!-- Contact Methods -->
+      <section class="section">
+        <div class="container">
+          <h2 class="section-title">Cara Menghubungi Kami</h2>
+          <div class="grid grid-4">
+            <div class="contact-method card">
+              <div class="contact-icon">📞</div>
+              <h4>Telepon</h4>
+              <p>(021) 1234-5678</p>
+              <p class="contact-hours">Senin - Sabtu: 08:00 - 17:00</p>
+              <a href="tel:+622112345678" class="btn btn-primary">Hubungi</a>
+            </div>
+
+            <div class="contact-method card">
+              <div class="contact-icon">📱</div>
+              <h4>WhatsApp</h4>
+              <p>+62 812-3456-7890</p>
+              <p class="contact-hours">24 jam (respon cepat)</p>
+              <a
+                href="https://wa.me/6281234567890"
+                class="btn btn-primary"
+                target="_blank"
+                >Chat</a
+              >
+            </div>
+
+            <div class="contact-method card">
+              <div class="contact-icon">✉️</div>
+              <h4>Email</h4>
+              <p>info@flazh.co.id</p>
+              <p class="contact-hours">Respon dalam 24 jam</p>
+              <a href="mailto:info@flazh.co.id" class="btn btn-primary"
+                >Kirim Email</a
+              >
+            </div>
+
+            <div class="contact-method card">
+              <div class="contact-icon">📍</div>
+              <h4>Lokasi</h4>
+              <p>Jl. Raya Bengkel No. 123</p>
+              <p class="contact-hours">Jakarta Selatan</p>
+              <a href="#map" class="btn btn-primary">Lihat Peta</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Form -->
+      <section class="section" style="background-color: var(--muted)">
+        <div class="container">
+          <div class="contact-form-container">
+            <div class="form-header">
+              <h2>Kirim Pesan</h2>
+              <p>
+                Isi formulir di bawah ini dan kami akan menghubungi Anda
+                sesegera mungkin.
+              </p>
+            </div>
+
+            <form
+              class="contact-form"
+              id="contactForm"
+              onsubmit="handleContactForm(event)"
+            >
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contactName" class="form-label"
+                    >Nama Lengkap *</label
+                  >
+                  <input
+                    type="text"
+                    id="contactName"
+                    class="form-input"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="contactPhone" class="form-label"
+                    >Nomor Telepon *</label
+                  >
+                  <input
+                    type="tel"
+                    id="contactPhone"
+                    class="form-input"
+                    placeholder="08xxxxxxxxxx"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contactEmail" class="form-label">Email</label>
+                  <input
+                    type="email"
+                    id="contactEmail"
+                    class="form-input"
+                    placeholder="email@example.com"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="contactSubject" class="form-label"
+                    >Subjek *</label
+                  >
+                  <select id="contactSubject" class="form-select" required>
+                    <option value="">Pilih Subjek</option>
+                    <option value="konsultasi">Konsultasi Kendaraan</option>
+                    <option value="reservasi">Reservasi Layanan</option>
+                    <option value="keluhan">Keluhan/Komplain</option>
+                    <option value="informasi">Informasi Layanan</option>
+                    <option value="kerjasama">Kerjasama Bisnis</option>
+                    <option value="lainnya">Lainnya</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="vehicleInfo" class="form-label"
+                  >Informasi Kendaraan (Opsional)</label
+                >
+                <input
+                  type="text"
+                  id="vehicleInfo"
+                  class="form-input"
+                  placeholder="Contoh: Toyota Avanza 2020"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="contactMessage" class="form-label">Pesan *</label>
+                <textarea
+                  id="contactMessage"
+                  class="form-textarea"
+                  placeholder="Jelaskan pertanyaan atau kebutuhan Anda..."
+                  required
+                ></textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="contactConsent" required />
+                  <span class="checkmark"></span>
+                  Saya setuju untuk dihubungi oleh tim Flazh Bengkel terkait
+                  pesan ini
+                </label>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-large">
+                Kirim Pesan
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Location & Map -->
+      <section class="section" id="map">
+        <div class="container">
+          <h2 class="section-title">Lokasi Bengkel</h2>
+          <div class="location-container">
+            <div class="location-info">
+              <div class="location-details">
+                <h3>Flazh Bengkel</h3>
+                <div class="location-item">
+                  <div class="location-icon">📍</div>
+                  <div>
+                    <strong>Alamat:</strong><br />
+                    Jl. Raya Bengkel No. 123<br />
+                    Jakarta Selatan 12345
+                  </div>
+                </div>
+
+                <div class="location-item">
+                  <div class="location-icon">🕒</div>
+                  <div>
+                    <strong>Jam Operasional:</strong><br />
+                    Senin - Jumat: 08:00 - 17:00<br />
+                    Sabtu: 08:00 - 15:00<br />
+                    Minggu: Tutup
+                  </div>
+                </div>
+
+                <div class="location-item">
+                  <div class="location-icon">🚗</div>
+                  <div>
+                    <strong>Fasilitas:</strong><br />
+                    • Parkir luas dan aman<br />
+                    • Ruang tunggu ber-AC<br />
+                    • WiFi gratis<br />
+                    • Area bermain anak
+                  </div>
+                </div>
+              </div>
+
+              <div class="location-actions">
+                <a
+                  href="https://maps.google.com/?q=Jl.+Raya+Bengkel+No.+123+Jakarta"
+                  class="btn btn-primary"
+                  target="_blank"
+                  >Buka di Google Maps</a
+                >
+                <a
+                  href="https://waze.com/ul?q=Jl.+Raya+Bengkel+No.+123+Jakarta"
+                  class="btn btn-secondary"
+                  target="_blank"
+                  >Buka di Waze</a
+                >
+              </div>
+            </div>
+
+            <div class="map-container">
+              <div class="map-placeholder">
+                <div class="map-icon">🗺️</div>
+                <h4>Peta Lokasi</h4>
+                <p>Klik tombol di bawah untuk membuka peta interaktif</p>
+                <button class="btn btn-primary" onclick="loadMap()">
+                  Muat Peta
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Transportation Guide -->
+      <section class="section" style="background-color: var(--muted)">
+        <div class="container">
+          <h2 class="section-title">Panduan Transportasi</h2>
+          <div class="grid grid-3">
+            <div class="transport-method card">
+              <div class="transport-icon">🚗</div>
+              <h4>Kendaraan Pribadi</h4>
+              <ul class="transport-directions">
+                <li>Dari Tol Jagorawi: Exit Cibubur, lurus 2km</li>
+                <li>Dari Depok: Melalui Jl. Raya Bogor</li>
+                <li>Parkir tersedia untuk 50+ kendaraan</li>
+              </ul>
+            </div>
+
+            <div class="transport-method card">
+              <div class="transport-icon">🚌</div>
+              <h4>Transportasi Umum</h4>
+              <ul class="transport-directions">
+                <li>Bus TransJakarta: Halte Cibubur</li>
+                <li>KRL: Stasiun Cibubur (10 menit jalan kaki)</li>
+                <li>Angkot: Jurusan Cibubur - Pasar Rebo</li>
+              </ul>
+            </div>
+
+            <div class="transport-method card">
+              <div class="transport-icon">🏍️</div>
+              <h4>Ojek Online</h4>
+              <ul class="transport-directions">
+                <li>Gojek/Grab: Cari "Flazh Bengkel"</li>
+                <li>Patokan: Sebelah Indomaret Cibubur</li>
+                <li>Landmark: Dekat SPBU Shell</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Emergency Contact -->
+      <section class="section">
+        <div class="container">
+          <div class="emergency-contact">
+            <div class="emergency-header">
+              <h2>Layanan Darurat 24 Jam</h2>
+              <p>
+                Kendaraan mogok atau butuh bantuan darurat? Hubungi kami kapan
+                saja!
+              </p>
+            </div>
+
+            <div class="emergency-services">
+              <div class="emergency-service">
+                <div class="emergency-icon">🚨</div>
+                <h4>Derek Darurat</h4>
+                <p>Layanan derek 24 jam untuk kendaraan mogok</p>
+                <a href="tel:+6281234567890" class="btn btn-secondary"
+                  >Hubungi: 0812-3456-7890</a
+                >
+              </div>
+
+              <div class="emergency-service">
+                <div class="emergency-icon">🔧</div>
+                <h4>Teknisi On-Call</h4>
+                <p>Teknisi siaga untuk perbaikan darurat</p>
+                <a
+                  href="https://wa.me/6281234567890?text=Darurat:%20Butuh%20teknisi"
+                  class="btn btn-secondary"
+                  target="_blank"
+                  >WhatsApp Darurat</a
+                >
+              </div>
+
+              <div class="emergency-service">
+                <div class="emergency-icon">📞</div>
+                <h4>Konsultasi Gratis</h4>
+                <p>Konsultasi via telepon untuk masalah kendaraan</p>
+                <a href="tel:+622112345678" class="btn btn-secondary"
+                  >Konsultasi: (021) 1234-5678</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Contact -->
+      <section class="section" style="background-color: var(--muted)">
+        <div class="container">
+          <h2 class="section-title">Pertanyaan yang Sering Diajukan</h2>
+          <div class="faq-contact">
+            <div class="faq-item">
+              <div class="faq-question" onclick="toggleContactFaq(this)">
+                <span
+                  >Berapa lama waktu respon untuk pertanyaan via email?</span
+                >
+                <span class="faq-toggle">+</span>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  Kami berkomitmen untuk merespon email dalam waktu maksimal 24
+                  jam pada hari kerja. Untuk pertanyaan urgent, silakan hubungi
+                  via WhatsApp atau telepon.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question" onclick="toggleContactFaq(this)">
+                <span>Apakah bisa konsultasi gratis sebelum servis?</span>
+                <span class="faq-toggle">+</span>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  Ya, kami menyediakan konsultasi gratis via telepon atau
+                  WhatsApp. Anda juga bisa datang langsung ke bengkel untuk
+                  konsultasi dan diagnosa awal.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question" onclick="toggleContactFaq(this)">
+                <span>Bagaimana cara membuat reservasi?</span>
+                <span class="faq-toggle">+</span>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  Anda bisa membuat reservasi melalui website kami, WhatsApp,
+                  atau telepon langsung. Reservasi online tersedia 24 jam dan
+                  akan dikonfirmasi oleh tim kami.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question" onclick="toggleContactFaq(this)">
+                <span>Apakah ada layanan antar-jemput kendaraan?</span>
+                <span class="faq-toggle">+</span>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  Ya, kami menyediakan layanan antar-jemput untuk area Jakarta
+                  dan sekitarnya dengan biaya tambahan. Hubungi kami untuk
+                  informasi lebih lanjut.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>Flazh Bengkel</h3>
+            <p>
+              Bengkel mobil terpercaya dengan layanan berkualitas tinggi sejak
+              2015.
+            </p>
+          </div>
+          <div class="footer-section">
+            <h3>Layanan</h3>
+            <a href="services.html">Servis Berkala</a>
+            <a href="services.html">Perbaikan Mesin</a>
+            <a href="services.html">Body Repair</a>
+            <a href="services.html">Tune Up</a>
+          </div>
+          <div class="footer-section">
+            <h3>Kontak</h3>
+            <p>📍 Jl. Raya Bengkel No. 123, Jakarta</p>
+            <p>📞 (021) 1234-5678</p>
+            <p>✉️ info@flazh.co.id</p>
+          </div>
+          <div class="footer-section">
+            <h3>Jam Operasional</h3>
+            <p>Senin - Jumat: 08:00 - 17:00</p>
+            <p>Sabtu: 08:00 - 15:00</p>
+            <p>Minggu: Tutup</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 Flazh Bengkel. Semua hak dilindungi.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a
+      href="https://wa.me/6281234567890?text=Halo%20Flazh,%20saya%20ingin%20bertanya%20tentang%20layanan%20bengkel"
+      class="whatsapp-float"
+      target="_blank"
+    >
+      📱
+    </a>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/contact.js"></script>
+  </body>
+</html>

@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reservasi - Flazh Bengkel Mobil Terpercaya</title>
+    <meta
+      name="description"
+      content="Reservasi layanan bengkel Flazh secara online. Pilih jadwal yang sesuai dan dapatkan layanan terbaik untuk kendaraan Anda."
+    />
+    <link rel="stylesheet" href="styles/globals.css" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  </head>
+  <body>
+    <!-- Promo Banner -->
+    <div class="promo-banner">
+      🎉 PROMO SPESIAL! Diskon 20% untuk servis lengkap - Berlaku sampai akhir
+      bulan!
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+      <nav class="nav container">
+        <a href="index.html" class="logo">Flazh</a>
+        <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+          ☰
+        </button>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html" class="nav-link">Beranda</a></li>
+          <li><a href="services.html" class="nav-link">Layanan</a></li>
+          <li>
+            <a href="reservation.html" class="nav-link active">Reservasi</a>
+          </li>
+          <li><a href="loyalty.html" class="nav-link">Poin Loyalitas</a></li>
+          <li><a href="about.html" class="nav-link">Tentang Kami</a></li>
+          <li><a href="contact.html" class="nav-link">Kontak</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+      <!-- Page Header -->
+      <section class="hero">
+        <div class="container">
+          <h1>Reservasi Layanan</h1>
+          <p>
+            Jadwalkan servis mobil Anda dengan mudah. Pilih layanan, tanggal,
+            dan waktu yang sesuai dengan kebutuhan Anda.
+          </p>
+        </div>
+      </section>
+
+      <!-- Reservation Steps -->
+      <section class="section">
+        <div class="container">
+          <div class="reservation-steps">
+            <div class="step active" data-step="1">
+              <div class="step-number">1</div>
+              <div class="step-title">Pilih Layanan</div>
+            </div>
+            <div class="step" data-step="2">
+              <div class="step-number">2</div>
+              <div class="step-title">Data Kendaraan</div>
+            </div>
+            <div class="step" data-step="3">
+              <div class="step-number">3</div>
+              <div class="step-title">Jadwal & Waktu</div>
+            </div>
+            <div class="step" data-step="4">
+              <div class="step-number">4</div>
+              <div class="step-title">Konfirmasi</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reservation Form -->
+      <section class="section">
+        <div class="container">
+          <div class="reservation-container">
+            <!-- Step 1: Service Selection -->
+            <div class="reservation-step" id="step1">
+              <h2>Pilih Layanan</h2>
+              <div class="service-selection">
+                <div class="service-categories-horizontal">
+                  <button
+                    class="category-btn active"
+                    onclick="filterReservationServices('all')"
+                  >
+                    Semua
+                  </button>
+                  <button
+                    class="category-btn"
+                    onclick="filterReservationServices('maintenance')"
+                  >
+                    Perawatan
+                  </button>
+                  <button
+                    class="category-btn"
+                    onclick="filterReservationServices('repair')"
+                  >
+                    Perbaikan
+                  </button>
+                  <button
+                    class="category-btn"
+                    onclick="filterReservationServices('body')"
+                  >
+                    Body & Cat
+                  </button>
+                </div>
+
+                <div class="services-grid">
+                  <div
+                    class="service-option"
+                    data-category="maintenance"
+                    data-service="servis-berkala"
+                    data-price="150000"
+                  >
+                    <input
+                      type="checkbox"
+                      id="servis-berkala"
+                      name="services"
+                      value="servis-berkala"
+                    />
+                    <label for="servis-berkala">
+                      <div class="service-info">
+                        <h4>Servis Berkala</h4>
+                        <p>Perawatan rutin lengkap</p>
+                        <span class="price">Rp 150.000</span>
+                      </div>
+                    </label>
+                  </div>
+
+                  <div
+                    class="service-option"
+                    data-category="maintenance"
+                    data-service="ganti-oli"
+                    data-price="80000"
+                  >
+                    <input
+                      type="checkbox"
+                      id="ganti-oli"
+                      name="services"
+                      value="ganti-oli"
+                    />
+                    <label for="ganti-oli">
+                      <div class="service-info">
+                        <h4>Ganti Oli</h4>
+                        <p>Penggantian oli mesin</p>
+                        <span class="price">Rp 80.000</span>
+                      </div>
+                    </label>
+                  </div>
+
+                  <div
+                    class="service-option"
+                    data-category="maintenance"
+                    data-service="tune-up"
+                    data-price="200000"
+                  >
+                    <input
+                      type="checkbox"
+                      id="tune-up"
+                      name="services"
+                      value="tune-up"
+                    />
+                    <label for="tune-up">
+                      <div class="service-info">
+                        <h4>Tune Up</h4>
+                        <p>Penyetelan mesin optimal</p>
+                        <span class="price">Rp 200.000</span>
+                      </div>
+                    </label>
+                  </div>
+
+                  <div
+                    class="service-option"
+                    data-category="repair"
+                    data-service="perbaikan-mesin"
+                    data-price="500000"
+                  >
+                    <input
+                      type="checkbox"
+                      id="perbaikan-mesin"
+                      name="services"
+                      value="perbaikan-mesin"
+                    />
+                    <label for="perbaikan-mesin">
+                      <div class="service-info">
+                        <h4>Perbaikan Mesin</h4>
+                        <p>Diagnosa dan perbaikan</p>
+                        <span class="price">Rp 500.000</span>
+                      </div>
+                    </label>
+                  </div>
+
+                  <div
+                    class="service-option"
+                    data-category="body"
+                    data-service="body-repair"
+                    data-price="300000"
+                  >
+                    <input
+                      type="checkbox"
+                      id="body-repair"
+                      name="services"
+                      value="body-repair"
+                    />
+                    <label for="body-repair">
+                      <div class="service-info">
+                        <h4>Body Repair</h4>
+                        <p>Perbaikan body dan cat</p>
+                        <span class="price">Rp 300.000</span>
+                      </div>
+                    </label>
+                  </div>
+
+                  <div
+                    class="service-option"
+                    data-category="repair"
+                    data-service="ac-service"
+                    data-price="120000"
+                  >
+                    <input
+                      type="checkbox"
+                      id="ac-service"
+                      name="services"
+                      value="ac-service"
+                    />
+                    <label for="ac-service">
+                      <div class="service-info">
+                        <h4>Service AC</h4>
+                        <p>Perawatan sistem AC</p>
+                        <span class="price">Rp 120.000</span>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="selected-services">
+                  <h4>Layanan Terpilih:</h4>
+                  <div id="selectedServicesList"></div>
+                  <div class="total-price">
+                    <strong>Total: <span id="totalPrice">Rp 0</span></strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="step-actions">
+                <button
+                  class="btn btn-primary"
+                  onclick="nextStep(2)"
+                  id="step1Next"
+                  disabled
+                >
+                  Lanjut ke Data Kendaraan
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2: Vehicle Information -->
+            <div class="reservation-step" id="step2" style="display: none">
+              <h2>Data Kendaraan</h2>
+              <form class="vehicle-form">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="vehicleBrand" class="form-label"
+                      >Merk Kendaraan *</label
+                    >
+                    <select id="vehicleBrand" class="form-select" required>
+                      <option value="">Pilih Merk</option>
+                      <option value="toyota">Toyota</option>
+                      <option value="honda">Honda</option>
+                      <option value="suzuki">Suzuki</option>
+                      <option value="daihatsu">Daihatsu</option>
+                      <option value="mitsubishi">Mitsubishi</option>
+                      <option value="nissan">Nissan</option>
+                      <option value="mazda">Mazda</option>
+                      <option value="hyundai">Hyundai</option>
+                      <option value="kia">KIA</option>
+                      <option value="other">Lainnya</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="vehicleModel" class="form-label"
+                      >Model Kendaraan *</label
+                    >
+                    <input
+                      type="text"
+                      id="vehicleModel"
+                      class="form-input"
+                      placeholder="Contoh: Avanza, Jazz, Swift"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="vehicleYear" class="form-label"
+                      >Tahun Kendaraan *</label
+                    >
+                    <select id="vehicleYear" class="form-select" required>
+                      <option value="">Pilih Tahun</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="vehiclePlate" class="form-label"
+                      >Nomor Polisi *</label
+                    >
+                    <input
+                      type="text"
+                      id="vehiclePlate"
+                      class="form-input"
+                      placeholder="Contoh: B 1234 ABC"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="vehicleColor" class="form-label"
+                      >Warna Kendaraan</label
+                    >
+                    <input
+                      type="text"
+                      id="vehicleColor"
+                      class="form-input"
+                      placeholder="Contoh: Putih, Hitam, Silver"
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="vehicleKm" class="form-label"
+                      >Kilometer Terakhir</label
+                    >
+                    <input
+                      type="number"
+                      id="vehicleKm"
+                      class="form-input"
+                      placeholder="Contoh: 50000"
+                    />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="vehicleNotes" class="form-label"
+                    >Keluhan/Catatan Khusus</label
+                  >
+                  <textarea
+                    id="vehicleNotes"
+                    class="form-textarea"
+                    placeholder="Jelaskan keluhan atau permintaan khusus untuk kendaraan Anda..."
+                  ></textarea>
+                </div>
+              </form>
+
+              <div class="step-actions">
+                <button class="btn btn-secondary" onclick="prevStep(1)">
+                  Kembali
+                </button>
+                <button
+                  class="btn btn-primary"
+                  onclick="nextStep(3)"
+                  id="step2Next"
+                >
+                  Lanjut ke Jadwal
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 3: Schedule Selection -->
+            <div class="reservation-step" id="step3" style="display: none">
+              <h2>Pilih Jadwal & Waktu</h2>
+
+              <div class="schedule-selection">
+                <div class="form-group">
+                  <label for="reservationDate" class="form-label"
+                    >Tanggal Reservasi *</label
+                  >
+                  <input
+                    type="date"
+                    id="reservationDate"
+                    class="form-input"
+                    required
+                  />
+                </div>
+
+                <div class="time-slots">
+                  <h4>Pilih Waktu:</h4>
+                  <div class="time-grid">
+                    <div class="time-slot" data-time="08:00">08:00</div>
+                    <div class="time-slot" data-time="09:00">09:00</div>
+                    <div class="time-slot" data-time="10:00">10:00</div>
+                    <div class="time-slot" data-time="11:00">11:00</div>
+                    <div class="time-slot" data-time="13:00">13:00</div>
+                    <div class="time-slot" data-time="14:00">14:00</div>
+                    <div class="time-slot" data-time="15:00">15:00</div>
+                    <div class="time-slot" data-time="16:00">16:00</div>
+                  </div>
+                </div>
+
+                <div class="customer-info">
+                  <h4>Data Pelanggan</h4>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="customerName" class="form-label"
+                        >Nama Lengkap *</label
+                      >
+                      <input
+                        type="text"
+                        id="customerName"
+                        class="form-input"
+                        required
+                      />
+                    </div>
+
+                    <div class="form-group">
+                      <label for="customerPhone" class="form-label"
+                        >Nomor Telepon *</label
+                      >
+                      <input
+                        type="tel"
+                        id="customerPhone"
+                        class="form-input"
+                        placeholder="08xxxxxxxxxx"
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="customerEmail" class="form-label">Email</label>
+                    <input
+                      type="email"
+                      id="customerEmail"
+                      class="form-input"
+                      placeholder="email@example.com"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="step-actions">
+                <button class="btn btn-secondary" onclick="prevStep(2)">
+                  Kembali
+                </button>
+                <button
+                  class="btn btn-primary"
+                  onclick="nextStep(4)"
+                  id="step3Next"
+                  disabled
+                >
+                  Lanjut ke Konfirmasi
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 4: Confirmation -->
+            <div class="reservation-step" id="step4" style="display: none">
+              <h2>Konfirmasi Reservasi</h2>
+
+              <div class="confirmation-details">
+                <div class="confirmation-section">
+                  <h4>Layanan yang Dipilih:</h4>
+                  <div id="confirmServices"></div>
+                </div>
+
+                <div class="confirmation-section">
+                  <h4>Data Kendaraan:</h4>
+                  <div id="confirmVehicle"></div>
+                </div>
+
+                <div class="confirmation-section">
+                  <h4>Jadwal Reservasi:</h4>
+                  <div id="confirmSchedule"></div>
+                </div>
+
+                <div class="confirmation-section">
+                  <h4>Data Pelanggan:</h4>
+                  <div id="confirmCustomer"></div>
+                </div>
+
+                <div class="total-summary">
+                  <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="confirmSubtotal">Rp 0</span>
+                  </div>
+                  <div class="summary-row discount">
+                    <span>Diskon (20%):</span>
+                    <span id="confirmDiscount">- Rp 0</span>
+                  </div>
+                  <div class="summary-row total">
+                    <span>Total Pembayaran:</span>
+                    <span id="confirmTotal">Rp 0</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="step-actions">
+                <button class="btn btn-secondary" onclick="prevStep(3)">
+                  Kembali
+                </button>
+                <button
+                  class="btn btn-primary"
+                  onclick="submitReservation()"
+                  id="submitReservation"
+                >
+                  Konfirmasi Reservasi
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>Flazh Bengkel</h3>
+            <p>
+              Bengkel mobil terpercaya dengan layanan berkualitas tinggi sejak
+              2015.
+            </p>
+          </div>
+          <div class="footer-section">
+            <h3>Layanan</h3>
+            <a href="services.html">Servis Berkala</a>
+            <a href="services.html">Perbaikan Mesin</a>
+            <a href="services.html">Body Repair</a>
+            <a href="services.html">Tune Up</a>
+          </div>
+          <div class="footer-section">
+            <h3>Kontak</h3>
+            <p>📍 Jl. Raya Bengkel No. 123, Jakarta</p>
+            <p>📞 (021) 1234-5678</p>
+            <p>✉️ info@flazh.co.id</p>
+          </div>
+          <div class="footer-section">
+            <h3>Jam Operasional</h3>
+            <p>Senin - Jumat: 08:00 - 17:00</p>
+            <p>Sabtu: 08:00 - 15:00</p>
+            <p>Minggu: Tutup</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 Flazh Bengkel. Semua hak dilindungi.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a
+      href="https://wa.me/6281234567890?text=Halo%20Flazh,%20saya%20ingin%20bertanya%20tentang%20reservasi%20bengkel"
+      class="whatsapp-float"
+      target="_blank"
+    >
+      📱
+    </a>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/reservation.js"></script>
+  </body>
+</html>

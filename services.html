@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Layanan - Flazh Bengkel Mobil Terpercaya</title>
+    <meta
+      name="description"
+      content="Layanan lengkap Flazh Bengkel: servis berkala, perbaikan mesin, body repair, tune up, dan layanan otomotif lainnya dengan harga terjangkau."
+    />
+    <link rel="stylesheet" href="styles/globals.css" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  </head>
+  <body>
+    <!-- Promo Banner -->
+    <div class="promo-banner">
+      🎉 PROMO SPESIAL! Diskon 20% untuk servis lengkap - Berlaku sampai akhir
+      bulan!
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+      <nav class="nav container">
+        <a href="index.html" class="logo">Flazh</a>
+        <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+          ☰
+        </button>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html" class="nav-link">Beranda</a></li>
+          <li><a href="services.html" class="nav-link active">Layanan</a></li>
+          <li><a href="reservation.html" class="nav-link">Reservasi</a></li>
+          <li><a href="loyalty.html" class="nav-link">Poin Loyalitas</a></li>
+          <li><a href="about.html" class="nav-link">Tentang Kami</a></li>
+          <li><a href="contact.html" class="nav-link">Kontak</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+      <!-- Page Header -->
+      <section class="hero">
+        <div class="container">
+          <h1>Layanan Bengkel Flazh</h1>
+          <p>
+            Kami menyediakan berbagai layanan perawatan dan perbaikan mobil
+            dengan teknisi berpengalaman dan peralatan modern untuk menjaga
+            kendaraan Anda tetap prima.
+          </p>
+        </div>
+      </section>
+
+      <!-- Services Categories -->
+      <section class="section">
+        <div class="container">
+          <div class="service-categories">
+            <button class="category-btn active" onclick="filterServices('all')">
+              Semua Layanan
+            </button>
+            <button
+              class="category-btn"
+              onclick="filterServices('maintenance')"
+            >
+              Perawatan
+            </button>
+            <button class="category-btn" onclick="filterServices('repair')">
+              Perbaikan
+            </button>
+            <button class="category-btn" onclick="filterServices('body')">
+              Body & Cat
+            </button>
+            <button class="category-btn" onclick="filterServices('electrical')">
+              Kelistrikan
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services Grid -->
+      <section class="section">
+        <div class="container">
+          <div class="grid grid-3" id="servicesGrid">
+            <!-- Maintenance Services -->
+            <div class="service-card card" data-category="maintenance">
+              <div class="service-icon">🔧</div>
+              <h3>Servis Berkala</h3>
+              <p class="service-price">Mulai dari Rp 150.000</p>
+              <p>
+                Perawatan rutin sesuai jadwal untuk menjaga performa optimal
+                kendaraan Anda.
+              </p>
+              <ul class="service-features">
+                <li>✓ Ganti oli mesin</li>
+                <li>✓ Cek sistem rem</li>
+                <li>✓ Periksa ban dan tekanan</li>
+                <li>✓ Cek sistem kelistrikan</li>
+              </ul>
+              <a
+                href="reservation.html?service=servis-berkala"
+                class="btn btn-primary"
+                >Reservasi</a
+              >
+            </div>
+
+            <div class="service-card card" data-category="maintenance">
+              <div class="service-icon">🛢️</div>
+              <h3>Ganti Oli</h3>
+              <p class="service-price">Mulai dari Rp 80.000</p>
+              <p>
+                Penggantian oli mesin berkualitas dengan berbagai pilihan merk
+                terpercaya.
+              </p>
+              <ul class="service-features">
+                <li>✓ Oli original berkualitas</li>
+                <li>✓ Filter oli baru</li>
+                <li>✓ Cek level cairan lain</li>
+                <li>✓ Garansi 6 bulan</li>
+              </ul>
+              <a
+                href="reservation.html?service=ganti-oli"
+                class="btn btn-primary"
+                >Reservasi</a
+              >
+            </div>
+
+            <div class="service-card card" data-category="maintenance">
+              <div class="service-icon">⚙️</div>
+              <h3>Tune Up</h3>
+              <p class="service-price">Mulai dari Rp 200.000</p>
+              <p>
+                Penyetelan ulang mesin untuk performa maksimal dan efisiensi
+                bahan bakar.
+              </p>
+              <ul class="service-features">
+                <li>✓ Bersih injector</li>
+                <li>✓ Ganti busi</li>
+                <li>✓ Cek timing belt</li>
+                <li>✓ Setting ECU</li>
+              </ul>
+              <a href="reservation.html?service=tune-up" class="btn btn-primary"
+                >Reservasi</a
+              >
+            </div>
+
+            <!-- Repair Services -->
+            <div class="service-card card" data-category="repair">
+              <div class="service-icon">🔩</div>
+              <h3>Perbaikan Mesin</h3>
+              <p class="service-price">Mulai dari Rp 500.000</p>
+              <p>
+                Diagnosa dan perbaikan mesin dengan teknologi scanner terkini.
+              </p>
+              <ul class="service-features">
+                <li>✓ Diagnosa komputer</li>
+                <li>✓ Overhaul mesin</li>
+                <li>✓ Perbaikan sistem injeksi</li>
+                <li>✓ Garansi pekerjaan</li>
+              </ul>
+              <a
+                href="reservation.html?service=perbaikan-mesin"
+                class="btn btn-primary"
+                >Reservasi</a
+              >
+            </div>
+
+            <div class="service-card card" data-category="repair">
+              <div class="service-icon">🛞</div>
+              <h3>Ganti Ban</h3>
+              <p class="service-price">Mulai dari Rp 400.000</p>
+              <p>
+                Penggantian ban dengan berbagai merk dan ukuran sesuai
+                kebutuhan.
+              </p>
+              <ul class="service-features">
+                <li>✓ Ban berkualitas tinggi</li>
+                <li>✓ Balancing roda</li>
+                <li>✓ Spooring gratis</li>
+                <li>✓ Garansi ban</li>
+              </ul>
+              <a
+                href="reservation.html?service=ganti-ban"
+                class="btn btn-primary"
+                >Reservasi</a
+              >
+            </div>
+
+            <div class="service-card card" data-category="repair">
+              <div class="service-icon">🛑</div>
+              <h3>Service Rem</h3>
+              <p class="service-price">Mulai dari Rp 180.000</p>
+              <p>
+                Perawatan dan perbaikan sistem rem untuk keamanan berkendara.
+              </p>
+              <ul class="service-features">
+                <li>✓ Ganti kampas rem</li>
+                <li>✓ Cek minyak rem</li>
+                <li>✓ Perbaikan master rem</li>
+                <li>✓ Test road safety</li>
+              </ul>
+              <a
+                href="reservation.html?service=brake-service"
+                class="btn btn-primary"
+                >Reservasi</a
+              >
+            </div>
+
+            <!-- Body Services -->
+            <div class="service-card card" data-category="body">
+              <div class="service-icon">🎨</div>
+              <h3>Body Repair & Cat</h3>
+              <p class="service-price">Mulai dari Rp 300.000</p>
+              <p>
+                Perbaikan body mobil dan pengecatan dengan hasil yang rapi dan
+                tahan lama.
+              </p>
+              <ul class="service-features">
+                <li>✓ Perbaikan denting</li>
+                <li>✓ Cat oven berkualitas</li>
+                <li>✓ Poles dan wax</li>
+                <li>✓ Garansi cat 1 tahun</li>
+              </ul>
+              <a
+                href="reservation.html?service=body-repair"
+                class="btn btn-primary"
+                >Reservasi</a
+              >
+            </div>
+
+            <!-- Electrical Services -->
+            <div class="service-card card" data-category="electrical">
+              <div class="service-icon">❄️</div>
+              <h3>Service AC</h3>
+              <p class="service-price">Mulai dari Rp 120.000</p>
+              <p>
+                Perawatan dan perbaikan sistem AC mobil untuk kenyamanan
+                berkendara.
+              </p>
+              <ul class="service-features">
+                <li>✓ Cuci evaporator</li>
+                <li>✓ Isi freon R134a</li>
+                <li>✓ Ganti filter cabin</li>
+                <li>✓ Cek kompresor AC</li>
+              </ul>
+              <a
+                href="reservation.html?service=ac-service"
+                class="btn btn-primary"
+                >Reservasi</a
+              >
+            </div>
+
+            <div class="service-card card" data-category="electrical">
+              <div class="service-icon">🔋</div>
+              <h3>Service Kelistrikan</h3>
+              <p class="service-price">Mulai dari Rp 100.000</p>
+              <p>
+                Diagnosa dan perbaikan sistem kelistrikan mobil dengan peralatan
+                modern.
+              </p>
+              <ul class="service-features">
+                <li>✓ Cek aki dan alternator</li>
+                <li>✓ Perbaikan starter</li>
+                <li>✓ Wiring sistem</li>
+                <li>✓ Diagnosa ECU</li>
+              </ul>
+              <a
+                href="reservation.html?service=electrical-service"
+                class="btn btn-primary"
+                >Reservasi</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Service Packages -->
+      <section class="section" style="background-color: var(--muted)">
+        <div class="container">
+          <h2 class="section-title">Paket Hemat</h2>
+          <div class="grid grid-2">
+            <div class="package-card card">
+              <div class="package-badge">POPULER</div>
+              <h3>Paket Servis Lengkap</h3>
+              <div class="package-price">
+                <span class="old-price">Rp 400.000</span>
+                <span class="new-price">Rp 320.000</span>
+              </div>
+              <ul class="package-features">
+                <li>✓ Ganti oli + filter</li>
+                <li>✓ Tune up mesin</li>
+                <li>✓ Cek rem dan ban</li>
+                <li>✓ Service AC</li>
+                <li>✓ Cuci mobil gratis</li>
+              </ul>
+              <a
+                href="reservation.html?service=paket-lengkap"
+                class="btn btn-secondary"
+                >Pilih Paket</a
+              >
+            </div>
+
+            <div class="package-card card">
+              <h3>Paket Perawatan Rutin</h3>
+              <div class="package-price">
+                <span class="old-price">Rp 250.000</span>
+                <span class="new-price">Rp 200.000</span>
+              </div>
+              <ul class="package-features">
+                <li>✓ Ganti oli mesin</li>
+                <li>✓ Cek sistem rem</li>
+                <li>✓ Periksa ban</li>
+                <li>✓ Cek kelistrikan dasar</li>
+                <li>✓ Cuci mobil gratis</li>
+              </ul>
+              <a
+                href="reservation.html?service=paket-rutin"
+                class="btn btn-primary"
+                >Pilih Paket</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Why Choose Our Services -->
+      <section class="section">
+        <div class="container">
+          <h2 class="section-title">Keunggulan Layanan Kami</h2>
+          <div class="grid grid-4">
+            <div class="feature-item">
+              <div class="feature-icon">🏆</div>
+              <h4>Teknisi Bersertifikat</h4>
+              <p>Tim teknisi berpengalaman dengan sertifikasi resmi</p>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">⚡</div>
+              <h4>Pengerjaan Cepat</h4>
+              <p>Layanan express untuk servis rutin dalam 1 jam</p>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">🛡️</div>
+              <h4>Garansi Resmi</h4>
+              <p>Semua pekerjaan dilengkapi garansi hingga 1 tahun</p>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">💰</div>
+              <h4>Harga Transparan</h4>
+              <p>Tidak ada biaya tersembunyi, estimasi jelas</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>Flazh Bengkel</h3>
+            <p>
+              Bengkel mobil terpercaya dengan layanan berkualitas tinggi sejak
+              2015.
+            </p>
+          </div>
+          <div class="footer-section">
+            <h3>Layanan</h3>
+            <a href="services.html">Servis Berkala</a>
+            <a href="services.html">Perbaikan Mesin</a>
+            <a href="services.html">Body Repair</a>
+            <a href="services.html">Tune Up</a>
+          </div>
+          <div class="footer-section">
+            <h3>Kontak</h3>
+            <p>📍 Jl. Raya Bengkel No. 123, Jakarta</p>
+            <p>📞 (021) 1234-5678</p>
+            <p>✉️ info@flazh.co.id</p>
+          </div>
+          <div class="footer-section">
+            <h3>Jam Operasional</h3>
+            <p>Senin - Jumat: 08:00 - 17:00</p>
+            <p>Sabtu: 08:00 - 15:00</p>
+            <p>Minggu: Tutup</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 Flazh Bengkel. Semua hak dilindungi.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a
+      href="https://wa.me/6281234567890?text=Halo%20Flazh,%20saya%20ingin%20bertanya%20tentang%20layanan%20bengkel"
+      class="whatsapp-float"
+      target="_blank"
+    >
+      📱
+    </a>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/services.js"></script>
+  </body>
+</html>
